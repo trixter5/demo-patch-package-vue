@@ -1,0 +1,18 @@
+diff --git a/node_modules/@vue/runtime-core/dist/runtime-core.esm-bundler.js b/node_modules/@vue/runtime-core/dist/runtime-core.esm-bundler.js
+index 3518f53..91264b5 100644
+--- a/node_modules/@vue/runtime-core/dist/runtime-core.esm-bundler.js
++++ b/node_modules/@vue/runtime-core/dist/runtime-core.esm-bundler.js
+@@ -7812,7 +7812,12 @@ function mergeProps(...args) {
+           ret[key] = existing ? [].concat(existing, incoming) : incoming;
+         }
+       } else if (key !== "") {
+-        ret[key] = toMerge[key];
++		  // ПАТЧ: Приоритет явных пропсов над $attrs.
++		  // Если ключ уже существует в ret (был задан явно раньше),
++		  // мы НЕ перезаписываем его значением из toMerge (которое приходит из $attrs).
++		  if (ret[key] === undefined) {
++			  ret[key] = toMerge[key];
++		  }
+       }
+     }
+   }
